@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<data>
+		<record id="wizard_mass_assign_backdate_stock" model="ir.ui.view">
+			<field name="name">wizard.mass.assign.backdate.stock</field>
+			<field name="model">mass.assign.backdate.stock.wizard</field>
+			<field name="arch" type="xml">
+				<form string="Assign Backdate" >
+					<group>
+						<!-- <field name ="account_payment_ids" widget = "many2many_tags" invisible="1" /> -->
+						<field name="stock_date" readonly="False"/>
+						<field name="remarks" readonly="False" invisible="not enable_remark_inv" required="inv_remark_inv"/>
+						<field name ="enable_remark_inv" invisible ="1"/>	
+						<field name ="inv_remark_inv" invisible ="1"/>		
+						<!-- <field name ="purchase_order_ids" invisible ="0"/>	 -->
+						<!-- <field name ="pay_remark" invisible ="1"/>		 -->
+				    </group>		  
+					<footer>
+						<button name="on_click_confirm_stock" string="Confirm"
+							type="object" class="oe_highlight" />
+						<button string="Cancel" class="oe_link" special="cancel" />
+					</footer>
+				</form>
+			</field>
+		</record>
+
+		<record id="mass_stock_order_act_window" model="ir.actions.server" >
+	        <field name="name">Mass Assign Backdate stock</field>
+	        <field name="model_id" ref="bi_all_in_one_stock_backdate.model_mass_assign_backdate_stock_wizard"/>
+	        <field name="binding_model_id" ref="stock.model_stock_picking"/>
+	        <field name="groups_id" eval="[(4, ref('bi_all_in_one_stock_backdate.group_mass_inventory_backdate'))]"/>
+	        <field name="binding_view_types">list,form</field>
+			<field name="state">code</field>
+	        <field name="code">action = model.stock_backdate_order_wizard()</field>
+      </record>
+	</data>
+</odoo>

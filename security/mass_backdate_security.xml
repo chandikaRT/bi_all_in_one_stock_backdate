@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>    
+    <data>
+
+        <record id="module_backdate_category" model="ir.module.category">
+            <field name="name">Backdate</field>
+            <field name="sequence">1</field>
+        </record>
+
+        <record id="group_backdate_user" model="res.groups">
+            <field name="name">User</field>
+            <field name="category_id" ref="module_backdate_category"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        </record>
+
+
+        <record id="group_backdate_administrator" model="res.groups">
+            <field name="name">Administrator</field>
+            <field name="category_id" ref="module_backdate_category"/>
+            <field name="implied_ids" eval="[(4, ref('bi_all_in_one_stock_backdate.group_backdate_user'))]"/>
+            <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        </record>
+
+        <record id="group_mass_backdate" model="res.groups">
+            <field name="name">Mass Assign Backdate(Account)</field>
+            <field name="category_id" ref="base.module_category_hidden"/>
+        </record>
+
+        <record id="group_stock_inv_backdate" model="res.groups">
+            <field name="name">Allow Stock Back Date For Inventory Adjustment</field>
+        </record>
+
+        <record id="group_mass_bsale_backdate" model="res.groups">
+            <field name="name">Mass Assign Backdate(Sales)</field>
+            <field name="category_id" ref="base.module_category_hidden"/>
+        </record>
+
+        <record id="group_mass_purchase_backdate" model="res.groups">
+            <field name="name">Mass Assign Backdate(Purchase)</field>
+            <field name="category_id" ref="base.module_category_hidden"/>
+        </record>
+
+         <record id="group_mass_inventory_backdate" model="res.groups">
+            <field name="name">Mass Assign Backdate(Stock)</field>
+            <field name="category_id" ref="base.module_category_hidden"/>
+        </record>
+
+        <record id="group_mass_mrp_backdate" model="res.groups">
+            <field name="name">Mass Assign Backdate(MRP)</field>
+            <field name="category_id" ref="base.module_category_hidden"/>
+        </record>
+
+
+    </data>  
+</odoo>

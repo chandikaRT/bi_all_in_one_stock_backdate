@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="wizard_inventory_order_form_readonly" model="ir.ui.view">
+            <field name="name">wizard.inventory.order.form.readonly</field>
+            <field name="model">wizard.inventory.order.backdate</field>
+            <field name="arch" type="xml">
+                <form string="Wizard">
+                    <group>
+                        <field name="inventory_adjustment_backdate" required="1"/>
+                        <field name="inventory_adjustment_remarks"/>
+                    </group>
+                    <footer>
+                        <button name="inventory_order_confirm" type="object" string="Backdate" class="oe_highlight"/>
+                        <button name="inv_skip_backdate" type="object" string="Skip" class="oe_highlight"/>
+                        <button name="cancel" string="Cancel" special="cancel" class="oe_link"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="wizard_inventory_order_action_window" model="ir.actions.act_window">
+            <field name="name">Process Backdate and Remarks</field>
+            <field name="res_model">wizard.inventory.order.backdate</field>
+            <field name="binding_view_types">form</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+        <record id="mass_inventory_adjustment_act_window" model="ir.actions.server">
+            <field name="name">Mass Assign Backdate Stock</field>
+            <field name="model_id" ref="stock.model_stock_quant"/>
+            <field name="binding_model_id" ref="stock.model_stock_quant"/>
+            <field name="groups_id" eval="[(4, ref('bi_all_in_one_stock_backdate.group_stock_inv_backdate'))]"/>
+            <field name="binding_view_types">list</field>
+            <field name="state">code</field>
+            <field name="code">action = records.stock_backdate_order_wizard()</field>
+        </record>
+
+    </data>
+</odoo>

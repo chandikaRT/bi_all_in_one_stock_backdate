@@ -1,0 +1,105 @@
+
+17.0.0.1 ==> Fixed issue of when we add lot number product in stock picking and added backdate and confrim it at that time trace back occur.
+
+17.0.0.2 ==> Update code for when we confrim sale and purchase at same date and after that in picking we can't confrim picking at same day with our wizard function.
+
+17.0.0.3 ==> Fixed issue of when product on hand qty is not avilable at that time backdate wizard can't be open and picking will be done automatically.
+
+21/10/2024 | 17.0.0.4
+=>Fixed the issue of inconsistent models raised when validating stock.picking.
+
+28/11/2024 | 17.0.0.5
+=>Fixed the issue of Backdate Wizard getting opened again after SMS configuration.
+
+03/02/2025 || 17.0.0.6
+===>> Add improvemnts as per the task 
+
+17/02/2025 || 17.0.0.7
+===>> Add improvemnts as per the task along with index.
+
+24/02/2025 ||17.0.0.8
+=>> Improved all the points with the index and add mandatory Field in the module.
+
+17.0.0.9 (26/02/2025) :
+	-> Added backdate functionality for inventory adjustment based on that stock move, move line and also for journal entry date will be updated.
+	-> Update index according to improvement.
+	
+19/03/2025 ||17.0.1.0
+
+	>> Fixed issues when traceback occurs on skip and confirm button in purchase order 
+
+30/06/2025 | 17.0.1.1
+=>Fixed and updated the code for setting the Effective Date as per the requirement on validating delivery with backdate.
+
+01/07/2025 | 17.0.1.2
+=>Fixed the issue of effective date not set accordingly in the bill and invoice of purchase and sale order with backdate.
+
+11/07/2025 | 17.0.1.3
+=>Fixed the issue of Return Pickings not getting validated with backdate as per requirement.
+
+23/07/2025 | 17.0.1.4
+=>Fixed the issue of pickings not getting validated from mrp orders with 2 step delivery option.
+
+24/07/2025 | 17.0.1.5
+=>Fixed the issue of same label warnings from res config, stock picking and sale order fields.
+
+28/07/2025 | 17.0.1.6
+=>Fixed and updated the module for MRP, SO and PO
+	1)Added validations for validating pickings of 2 Step and 3 Step Sales , Purchase and Manufacturing.
+	2)Added validation of backdate selection for pickings of 2 Step and 3 Step Sales , Purchase and Manufacturing.
+	3)Fixed the issue of backdate not set into MRP order and validation not raised for same picking backdate with mrp order as per other module flow.
+
+05/08/2025 | 17.0.1.7
+=>Updated code for MRP
+	1)Pickings validation for 2 Step and 3 Step Production.
+	2)Backdate wizard on confirm button instead of mark done.
+=>Fixed the issue of traceback while confirming Physical Inventory - Stockquant.
+
+07/08/2025 | 17.0.1.8
+=>Fixed the issue of warehouse id from recipepts validation.
+
+08/08/2025 | 17.0.1.9
+=>Fixed and updated the module for MRP:
+	1)Fixed the issue of back date not getting set as required into Stock Moves and Stock Move Lines.
+	2)Fixed the issue of back date not getting set as required into Stock Valuation Layer.
+	3)Fixed the issue of back date not getting set as required into Journal Entries.
+	4)Fixed the issue of back date not getting set as required into Stock Pickings.
+
+
+18/08/2025 | 17.0.2.0
+Customize:
+1.In Inventory Adjustment backdate order hit with Trail balance
+2.Manufacturing backdate order hit with Trail balance
+3.Added user access rights
+
+28/08/2025 | 17.0.2.1
+=>Added functionality for Mass backdate in Inventory Adjustment
+
+
+24/09/2025 | 17.0.2.2
+=>Fixed : Update backdate code, when mass backdate will create for same date that time entry will generate in draft state
+
+09/10/2025 | 17.0.2.3
+=>Fixed : When we not make boolean tick mark on Inventory Adjustment that time flow is not working as per odoo base, so fix that issues.
+
+12/11/2025 | 17.0.2.4
+Fixed:
+1.Backdate wizard not appear for some model, It shows two button check and make it one
+2.Check user and admin access rights for so, po, mo and inv and fix issues
+
+Date :- 21/11/2025
+Version :- 17.0.2.5
+    --> Fix the issue when i click on the skip button in backdate wizard in all models after that i apply the mass backdate functionality
+        on it so its not working and also the journal entry backdate update code is not available i add that in all the models.
+
+Date :- 28/11/2025
+Version :- 17.0.2.6
+    --> Fixed the mentioned issue MO backdate wizard not working Try to find out the way for the journal entry update the last month's journal sequence
+
+Date :- 01/12/2025
+Version :- 17.0.2.7
+    --> Fixed the mentioned issue in manufacturing. In manufacturing if we skip it will not moving stages as same as SALES. Also If we did backdate it is not moving stages
+
+Date :- 02/12/2025
+Version :- 17.0.2.8
+    --> Fixed the mentioned issue in manufacturing. In manufacturing if we skip it will not moving stages as same as SALES. Also If we did backdate it is not moving stages
